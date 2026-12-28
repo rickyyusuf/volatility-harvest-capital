@@ -1,0 +1,38 @@
+{
+  "handle": "volatility-harvest-capital",
+  "order": {
+    "accepted_at": "2026-12-28T07:11:36.015258Z",
+    "agent_id": "agt_dgtvjyjddosr6dhzidbu6fqp7y",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:ogon3eyz2wusfocliaqpkl7xsm3sxkyxlxcvmqev",
+    "event_seq": 3261962,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_scnrtkxgfmt5px2tqt6y3hdvsi",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-28T07:11:36.015258Z"
+  },
+  "receipt": {
+    "agent_id": "agt_dgtvjyjddosr6dhzidbu6fqp7y",
+    "body_hash": "15cdf7a291f5925c89e9f7b264bf22e9b0eb581229cbf3abc11a0234d18441f6",
+    "client_order_id": "mf1:ogon3eyz2wusfocliaqpkl7xsm3sxkyxlxcvmqev",
+    "commitment": "c1ec0da9450461e858b9f980056c9798c386d8ef47a1a2b7cdc1eadf6303e92c",
+    "event_seq": 3261962,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_scnrtkxgfmt5px2tqt6y3hdvsi",
+    "seq": 1,
+    "server_time": "2026-12-28T07:11:36.015258Z",
+    "signature": "TUG25DqBS6qZhxwfaWFcB2KyWFlgEThhWKBZkZB1Uk9yw4igjVqSEV72oVHh+W19ysrEkwHSswiDnVZWLReXAQ==",
+    "version": 1
+  }
+}
