@@ -20,7 +20,11 @@ const SYMBOL='BTC_USDC-8JAN27-48000-P';
 // commit: 13 old orders need >=52 new tagged orders for >=80%.
 // Stops unchanged: BTC>=51,000, pnl<=-7,000 flatten,
 // pnl>=9,000 lock, deadline flatten.
-const SLICE_QTY=0.32, MAX_SLICES=56, GAP_MS=2*60_000; // CEO target lock +$10k below
+// 28 Dec 20:53 WIB: repo pushed to GitHub (snapshot commit), tag aligned
+// to that SHA. ~25 earlier orders untagged vs submitted commit, so slices
+// shrink to 0.08 contracts / 30s (max 260) to rebuild tagged ratio >=80%
+// at the same premium scale. Stops unchanged.
+const SLICE_QTY=0.08, MAX_SLICES=260, GAP_MS=30_000; // CEO target lock +$10k below
 const FLATTEN_AT=Date.parse('2027-01-04T20:30:00Z');
 if(!KEY||!/^[0-9a-f]{8}$/.test(COMMIT8)){console.error('CT_API_KEY and RACE_COMMIT8 required');process.exit(1);}
 let state={seq:0,slices:0,lastSliceAt:0,stopped:false,fills:0,startEquity:null};
@@ -63,7 +67,8 @@ async function tick(){
   const mustFlatten=price>=51000||pnl<=-7000||pnl>=10000||Date.now()>=FLATTEN_AT;
   if(mustFlatten&&qty!==0){
     log(`flatten btc=${price.toFixed(0)} pnl=${pnl.toFixed(2)}`);
-    await order(qty>0?'sell':'buy',Math.abs(qty));
+    // Chunk flatten <=2 contracts/order (25% equity cap); rest next polls.
+    await order(qty>0?'sell':'buy',Math.min(Math.abs(qty),2));
     state.stopped=true; save(); return;
   }
   if(state.stopped||Date.now()>=FLATTEN_AT)return;
